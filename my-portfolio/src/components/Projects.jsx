@@ -1,6 +1,13 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import { FaStar } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
+import {
+  LuChartNoAxesCombined,
+  LuClipboardCheck,
+  LuMaximize2,
+  LuUserCheck,
+} from "react-icons/lu";
+import Lightbox from "./Lightbox";
 import { prefersReducedMotion } from "../lib/motion";
 
 const projects = [
@@ -67,6 +74,12 @@ const personalProjects = [
     title: "AI Project Management Platform",
     category: "AI Collaboration",
     image: "/Ai Analytics.png",
+    cover: {
+      icon: LuClipboardCheck,
+      from: "#8b5cf6",
+      to: "#22d3ee",
+      tags: ["RAG chatbot", "Semantic search", "Team tasks"],
+    },
     status: "Local project",
 
     description:
@@ -79,6 +92,12 @@ const personalProjects = [
     title: "Employee AI Analytics Dashboard",
     category: "Analytics Dashboard",
     image: "/Employee.png",
+    cover: {
+      icon: LuChartNoAxesCombined,
+      from: "#6366f1",
+      to: "#a855f7",
+      tags: ["Gemini AI reports", "KPIs", "Role-based access"],
+    },
     status: "Local project",
 
     description:
@@ -91,6 +110,12 @@ const personalProjects = [
     title: "Attendance Management System",
     category: "Web Application",
     image: "/Attendence.png",
+    cover: {
+      icon: LuUserCheck,
+      from: "#f97316",
+      to: "#f59e0b",
+      tags: ["Mark attendance", "Reports", "Alerts"],
+    },
     status: "Local project",
 
     description:
@@ -121,8 +146,15 @@ function resetTilt(e) {
   e.currentTarget.style.setProperty("--ry", "0deg");
 }
 
-function ProjectCard({ project, number, compact = false, delay = 0 }) {
+function ProjectCard({
+  project,
+  number,
+  compact = false,
+  delay = 0,
+  onOpenDiagram,
+}) {
   const live = ["Production", "Live"].includes(project.status);
+  const CoverIcon = project.cover?.icon;
 
   return (
     <article
@@ -140,7 +172,15 @@ function ProjectCard({ project, number, compact = false, delay = 0 }) {
       onPointerMove={handleTilt}
       onPointerLeave={resetTilt}
     >
-      <div className={`project-media ${project.screen ? "is-screen" : ""}`}>
+      <div
+        className={[
+          "project-media",
+          project.screen && "is-screen",
+          project.cover && "is-cover",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {project.featured && (
           <div className="featured-badge">
             <FaStar />
@@ -148,7 +188,28 @@ function ProjectCard({ project, number, compact = false, delay = 0 }) {
           </div>
         )}
 
-        {project.screen ? (
+        {project.cover ? (
+          <button
+            type="button"
+            className="project-cover"
+            style={{ "--c1": project.cover.from, "--c2": project.cover.to }}
+            onClick={() => onOpenDiagram?.(project)}
+            aria-label={`View the ${project.title} architecture diagram`}
+          >
+            <span className="project-cover-icon" aria-hidden="true">
+              <CoverIcon />
+            </span>
+            <span className="project-cover-tags" aria-hidden="true">
+              {project.cover.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </span>
+            <span className="project-cover-hint" aria-hidden="true">
+              <LuMaximize2 />
+              Diagram
+            </span>
+          </button>
+        ) : project.screen ? (
           <div className="project-window">
             <div className="project-window-bar" aria-hidden="true">
               <span className="project-window-dot" />
@@ -219,6 +280,19 @@ function ProjectCard({ project, number, compact = false, delay = 0 }) {
 }
 
 function Projects() {
+  const [diagram, setDiagram] = useState(null);
+  const closeDiagram = useCallback(() => setDiagram(null), []);
+  const openDiagram = useCallback(
+    (project) =>
+      setDiagram({
+        src: project.image,
+        alt: `Architecture diagram of the ${project.title}: application flow, tech stack and key features`,
+        caption: `${project.title} · architecture`,
+        wide: true,
+      }),
+    [],
+  );
+
   return (
     <section id="projects" className="section projects-section">
       <div className="container">
@@ -264,10 +338,13 @@ function Projects() {
               number={projects.length + index + 1}
               compact
               delay={index}
+              onOpenDiagram={openDiagram}
             />
           ))}
         </div>
       </div>
+
+      {diagram && <Lightbox photo={diagram} onClose={closeDiagram} />}
     </section>
   );
 }

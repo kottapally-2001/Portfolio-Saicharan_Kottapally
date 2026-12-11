@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from "react";
 import { FaTimes } from "react-icons/fa";
 
 /**
- * Full-screen view of one photo ({ src, alt, caption }).
+ * Full-screen view of one photo ({ src, alt, caption, wide }).
+ * `wide` lets landscape images such as diagrams use more of the screen.
  * Esc, the close button or a click on the backdrop closes it.
  * Pass a stable onClose (useCallback) so the effect doesn't re-run.
  */
@@ -32,7 +33,10 @@ function Lightbox({ photo, onClose }) {
       aria-label={photo.caption}
       onClick={onClose}
     >
-      <figure onClick={(e) => e.stopPropagation()}>
+      <figure
+        className={photo.wide ? "is-wide" : undefined}
+        onClick={(e) => e.stopPropagation()}
+      >
         <img src={photo.src} alt={photo.alt} />
         {photo.caption && <figcaption>{photo.caption}</figcaption>}
       </figure>
