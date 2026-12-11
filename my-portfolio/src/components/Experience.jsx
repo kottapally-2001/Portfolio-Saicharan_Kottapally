@@ -1,9 +1,14 @@
 import React, { useEffect, useRef } from "react";
+import Activities from "./Activities";
 
 import experience1 from "../assets/experience1.jpeg";
 import experience2 from "../assets/experience2.jpeg";
 import experience3 from "../assets/experience3.jpeg";
 import experience4 from "../assets/experience4.jpeg";
+import intagrit1 from "../assets/intagrit1.jpg";
+import intagrit2 from "../assets/intagrit2.jpg";
+import tejoma1 from "../assets/tejoma1.jpg";
+import tejoma2 from "../assets/tejoma2.jpg";
 
 import {
   FaBriefcase,
@@ -14,6 +19,32 @@ import {
 
 function Experience() {
   const experiences = [
+    {
+      company: "IntaGrit Technology",
+      role: "Software Engineer | Freelance",
+      duration: "Oct 2026 - Present",
+      location: "Hyderabad, India · Hybrid",
+      description: [
+        "Working as a freelance Software Engineer, providing technical support and technical assistance to IntaGrit's teams and clients.",
+        "Troubleshooting and resolving application and system issues to keep day-to-day operations running smoothly.",
+        "Assisting with software setup, configuration and technical queries.",
+        "Documenting issues and fixes, and working with the team to improve reliability.",
+      ],
+      tech: ["Technical Support", "Technical Assistance", "Troubleshooting"],
+      current: true,
+      images: [
+        {
+          src: intagrit1,
+          alt: "SaiCharan smiling in an office chair at IntaGrit Technology",
+          position: "center 28%",
+        },
+        {
+          src: intagrit2,
+          alt: "Laptop on a desk at IntaGrit Technology showing an HR management web page with developer tools open",
+          position: "center 80%",
+        },
+      ],
+    },
     {
       company: "Tejoma Technologies Private Limited",
       role: "Software Engineer | Full Stack Developer",
@@ -43,7 +74,18 @@ function Experience() {
         "AWS",
       ],
       current: true,
-      images: [],
+      images: [
+        {
+          src: tejoma1,
+          alt: "SaiCharan smiling at a workstation at Tejoma Technologies",
+          position: "center 15%",
+        },
+        {
+          src: tejoma2,
+          alt: "SaiCharan working on a laptop at Tejoma Technologies",
+          position: "center 15%",
+        },
+      ],
     },
     {
       company: "QTrams IT Solutions Pvt. Ltd.",
@@ -235,6 +277,11 @@ function Experience() {
                         <img
                           src={img.src}
                           alt={img.alt}
+                          style={
+                            img.position
+                              ? { objectPosition: img.position }
+                              : undefined
+                          }
                           loading="lazy"
                           decoding="async"
                         />
@@ -246,6 +293,8 @@ function Experience() {
             </article>
           ))}
         </div>
+
+        <Activities />
       </div>
     </section>
   );
