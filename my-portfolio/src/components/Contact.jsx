@@ -6,17 +6,22 @@ import {
   FaPhone,
   FaArrowUp,
 } from "react-icons/fa6";
+import ProfileCover from "./ProfileCover";
 
 function Footer() {
   return (
     <section id="contact" className="section contact-section">
+      <div className="container">
+        <ProfileCover />
+      </div>
+
       <footer className="footer">
         <div className="container">
           <div className="footer-card spot" data-reveal="scale">
             <div className="footer-glow" aria-hidden="true" />
 
             <span className="eyebrow footer-tag">
-              <span className="eyebrow-index">05</span>
+              <span className="eyebrow-index">06</span>
               Contact
             </span>
 

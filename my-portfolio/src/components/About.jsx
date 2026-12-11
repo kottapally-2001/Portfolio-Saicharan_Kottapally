@@ -10,6 +10,7 @@ import {
   FaBrain,
 } from "react-icons/fa";
 import { Counter } from "./Motion";
+import { yearsOfExperience } from "../data/experience";
 
 const DETAILS = [
   { icon: FaBriefcase, text: "Software Engineer" },
@@ -34,7 +35,7 @@ const HIGHLIGHTS = [
 ];
 
 const STATS = [
-  { value: "1+", label: "Years Experience" },
+  { value: yearsOfExperience(), label: "Years Experience" },
   { value: "25+", label: "Projects Built" },
   { value: "10+", label: "Technologies" },
   { value: "2+", label: "Enterprise Apps" },
@@ -100,10 +101,13 @@ function About() {
               </p>
 
               <p>
-                Currently working on the <strong>MIYO Health Platform</strong>,
-                where I develop secure REST APIs, optimize PostgreSQL databases,
-                build analytics dashboards, and enhance healthcare applications
-                using React.js, NestJS, Cube.js, and AWS QuickSight.
+                Currently a Software Engineer at{" "}
+                <strong>Tejoma Technologies</strong>, building full-stack web
+                applications with React.js, Node.js and Express.js, and a
+                freelance engineer at <strong>IntaGrit Technology</strong>,
+                providing technical support. Before that, I worked on the MIYO
+                Health Platform at QTrams, building NestJS APIs and analytics
+                dashboards with Cube.js and AWS QuickSight.
               </p>
 
               <p>

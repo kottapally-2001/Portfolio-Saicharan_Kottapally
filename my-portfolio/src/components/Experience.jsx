@@ -1,14 +1,17 @@
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Activities from "./Activities";
+import Lightbox from "./Lightbox";
 
 import experience1 from "../assets/experience1.jpeg";
 import experience2 from "../assets/experience2.jpeg";
 import experience3 from "../assets/experience3.jpeg";
-import experience4 from "../assets/experience4.jpeg";
+import teksAchiever from "../assets/experience4.jpeg";
 import intagrit1 from "../assets/intagrit1.jpg";
 import intagrit2 from "../assets/intagrit2.jpg";
 import tejoma1 from "../assets/tejoma1.jpg";
 import tejoma2 from "../assets/tejoma2.jpg";
+import teksAward from "../assets/teks/teks-award.webp";
+import teksBatch from "../assets/teks/teks-batch.webp";
 
 import {
   FaBriefcase,
@@ -154,12 +157,43 @@ function Experience() {
       current: false,
       images: [
         { src: experience3, alt: "Infoz 1" },
-        { src: experience4, alt: "Infoz 2" },
+      ],
+    },
+    {
+      company: "Teks Academy",
+      role: "Full Stack Python Developer Apprentice",
+      duration: "Oct 2024 - Mar 2025",
+      location: "Hyderabad, India · On-site",
+      description: [
+        "Completed hands-on Full Stack Python Development training at Teks Academy.",
+        "Worked with Python, Django, HTML, CSS, JavaScript and SQL.",
+        "Gained practical experience in building web applications end to end.",
+      ],
+      tech: ["Python", "Django", "HTML", "CSS", "JavaScript", "SQL"],
+      current: false,
+      images: [
+        {
+          src: teksAchiever,
+          alt: "SaiCharan holding a Teks Academy Outstanding Achievers trophy",
+          position: "center 45%",
+        },
+        {
+          src: teksAward,
+          alt: "SaiCharan being presented with a memento on stage at Teks Academy",
+          position: "center 30%",
+        },
+        {
+          src: teksBatch,
+          alt: "SaiCharan with the Teks Academy batch and trainer on stage",
+          position: "0% 50%",
+        },
       ],
     },
   ];
 
   const timelineRef = useRef(null);
+  const [viewing, setViewing] = useState(null);
+  const closeViewer = useCallback(() => setViewing(null), []);
 
   /* Gold line fills as you scroll through the timeline */
   useEffect(() => {
@@ -219,7 +253,7 @@ function Experience() {
               <div
                 className={`experience-layout ${
                   exp.images.length ? "" : "no-images"
-                }`}
+                } ${exp.images.length > 2 ? "many-images" : ""}`}
               >
                 {/* Left Side */}
                 <div className="experience-card spot">
@@ -267,24 +301,38 @@ function Experience() {
 
                 {/* Right Side Images */}
                 {exp.images.length > 0 && (
-                  <div className="experience-images">
+                  <div
+                    className={`experience-images ${
+                      exp.images.length > 2 ? "is-grid" : ""
+                    }`}
+                    data-count={exp.images.length}
+                  >
                     {exp.images.map((img, i) => (
                       <figure
                         key={img.alt}
                         data-reveal="clip"
                         style={{ "--d": i + 1 }}
                       >
-                        <img
-                          src={img.src}
-                          alt={img.alt}
-                          style={
-                            img.position
-                              ? { objectPosition: img.position }
-                              : undefined
+                        <button
+                          type="button"
+                          className="experience-photo"
+                          aria-label={`View larger: ${img.alt}`}
+                          onClick={() =>
+                            setViewing({ src: img.src, alt: img.alt })
                           }
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        >
+                          <img
+                            src={img.src}
+                            alt=""
+                            style={
+                              img.position
+                                ? { objectPosition: img.position }
+                                : undefined
+                            }
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </button>
                       </figure>
                     ))}
                   </div>
@@ -295,6 +343,8 @@ function Experience() {
         </div>
 
         <Activities />
+
+        {viewing && <Lightbox photo={viewing} onClose={closeViewer} />}
       </div>
     </section>
   );

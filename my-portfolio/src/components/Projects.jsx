@@ -1,14 +1,47 @@
 import React from "react";
 import { FaStar } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { prefersReducedMotion } from "../lib/motion";
 
 const projects = [
   {
+    title: "IntaGrit Technology Website",
+    category: "Corporate Website",
+    image: "/Intagrit.jpg",
+    screen: true,
+    featured: true,
+    status: "Live",
+    link: "https://intagrit.com",
+
+    description:
+      "Developed the official website for IntaGrit Technology, presenting their SAP, cybersecurity, integration, software development, AI and DevOps services. Built with Next.js and Tailwind CSS, with dedicated service pages, blog, careers and contact pages, animated sections, and a WhatsApp chat button for quick enquiries.",
+
+    tech: ["Next.js", "React.js", "Tailwind CSS", "Responsive Design"],
+  },
+
+  {
+    title: "BeeHR – IntaGrit HR Portal",
+    category: "HR Management Portal",
+    image: "/BeeHR.jpg",
+    screen: true,
+    site: "intagrit.beehr.in",
+    featured: true,
+    status: "Live",
+
+    description:
+      "Developed and customized BeeHR, IntaGrit's HR portal built with Django. Employees check in, track attendance and work hours, apply for leave, and see payroll, performance goals, assets, helpdesk tickets and reports from one self-service dashboard.",
+
+    tech: ["Python", "Django", "Tailwind CSS", "jQuery"],
+  },
+
+  {
     title: "MIYO Health Platform",
     category: "Enterprise Healthcare Platform",
-    image: "/Miyo.jpg",
+    image: "/MiyoHealth.jpg",
+    screen: true,
     featured: true,
     status: "Production",
+    link: "https://miyohealth.com",
 
     description:
       "Contributed as a Software Engineer at QTrams IT Solutions Pvt. Ltd. to the MIYO Health Platform, an enterprise healthcare solution serving therapists, schools, students, and administrators. Developed secure REST APIs with NestJS and PostgreSQL, optimized backend performance, implemented business modules, integrated Cube.js and AWS QuickSight analytics, and enhanced scalable healthcare workflows.",
@@ -26,39 +59,42 @@ const projects = [
       "AWS",
     ],
   },
+];
 
+/* Learning projects, built and run locally */
+const personalProjects = [
   {
     title: "AI Project Management Platform",
-    category: "AI Powered Collaboration",
+    category: "AI Collaboration",
     image: "/Ai Analytics.png",
-    status: "Completed",
+    status: "Local project",
 
     description:
-      "Full-stack project management platform featuring authentication, team collaboration, document intelligence, semantic search, AI chatbot, vector embeddings, and Retrieval-Augmented Generation (RAG) using LangChain and Ollama.",
+      "Project management app with team collaboration, semantic document search and an AI chatbot using RAG with LangChain and Ollama.",
 
     tech: ["React.js", "Node.js", "MongoDB", "LangChain", "Ollama", "ChromaDB"],
   },
 
   {
     title: "Employee AI Analytics Dashboard",
-    category: "Business Intelligence",
+    category: "Analytics Dashboard",
     image: "/Employee.png",
-    status: "Completed",
+    status: "Local project",
 
     description:
-      "Developed an enterprise analytics dashboard with JWT authentication, RBAC, PostgreSQL, NestJS, and Gemini AI integration to generate intelligent reports, analytics, and business insights.",
+      "Employee analytics dashboard with JWT login, role-based access and Gemini AI generated reports.",
 
     tech: ["NestJS", "PostgreSQL", "JWT", "Gemini AI", "RBAC"],
   },
 
   {
     title: "Attendance Management System",
-    category: "Enterprise Web Application",
+    category: "Web Application",
     image: "/Attendence.png",
-    status: "Completed",
+    status: "Local project",
 
     description:
-      "Designed a complete attendance management system featuring secure authentication, dashboards, reporting, analytics, and role-based access control for educational institutions.",
+      "Attendance tracker for colleges with secure login, dashboards, reports and role-based access.",
 
     tech: ["React.js", "Node.js", "Express.js", "MySQL"],
   },
@@ -85,82 +121,150 @@ function resetTilt(e) {
   e.currentTarget.style.setProperty("--ry", "0deg");
 }
 
+function ProjectCard({ project, number, compact = false, delay = 0 }) {
+  const live = ["Production", "Live"].includes(project.status);
+
+  return (
+    <article
+      className={[
+        "project-card",
+        "spot",
+        project.featured && "featured",
+        project.screen && "has-screen",
+        compact && "is-compact",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      data-reveal
+      style={{ "--d": delay }}
+      onPointerMove={handleTilt}
+      onPointerLeave={resetTilt}
+    >
+      <div className={`project-media ${project.screen ? "is-screen" : ""}`}>
+        {project.featured && (
+          <div className="featured-badge">
+            <FaStar />
+            Featured
+          </div>
+        )}
+
+        {project.screen ? (
+          <div className="project-window">
+            <div className="project-window-bar" aria-hidden="true">
+              <span className="project-window-dot" />
+              <span className="project-window-dot" />
+              <span className="project-window-dot" />
+              <span className="project-window-url">
+                {project.site ?? new URL(project.link).host}
+              </span>
+            </div>
+            <img
+              src={project.image}
+              alt={`${project.title} home page`}
+              className="project-image"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ) : (
+          <img
+            src={project.image}
+            alt={project.title}
+            className="project-image"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </div>
+
+      <div className="project-content">
+        <div className="project-top">
+          <span className="project-category">{project.category}</span>
+
+          <span className={`project-status ${live ? "is-live" : ""}`}>
+            {project.status}
+          </span>
+        </div>
+
+        <h3>
+          <span className="project-index">
+            {String(number).padStart(2, "0")}
+          </span>
+          {project.title}
+        </h3>
+
+        <p>{project.description}</p>
+
+        <div className="project-stack">
+          {project.tech.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
+
+        {project.link && (
+          <a
+            className="project-link"
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit the live ${project.title} (opens in a new tab)`}
+          >
+            Visit live site
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
 function Projects() {
   return (
     <section id="projects" className="section projects-section">
       <div className="container">
         <div className="section-head" data-reveal>
           <span className="eyebrow">
-            <span className="eyebrow-index">04</span>
+            <span className="eyebrow-index">05</span>
             Work
           </span>
           <h2 className="section-title">
             Featured <em>Projects</em>
           </h2>
           <p className="section-subtitle">
-            Enterprise software, AI-powered applications, and scalable
-            full-stack solutions built using modern technologies.
+            Production software I have built for companies, plus personal
+            projects I made while learning new technologies.
           </p>
         </div>
 
         <div className="projects-grid">
           {projects.map((project, index) => (
-            <article
+            <ProjectCard
               key={project.title}
-              className={`project-card spot ${
-                project.featured ? "featured" : ""
-              }`}
-              data-reveal
-              style={{ "--d": project.featured ? 0 : index - 1 }}
-              onPointerMove={handleTilt}
-              onPointerLeave={resetTilt}
-            >
-              <div className="project-media">
-                {project.featured && (
-                  <div className="featured-badge">
-                    <FaStar />
-                    Featured
-                  </div>
-                )}
+              project={project}
+              number={index + 1}
+            />
+          ))}
+        </div>
 
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="project-image"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+        <div className="projects-subhead" data-reveal>
+          <h3 className="projects-subtitle">
+            Personal <em>Projects</em>
+          </h3>
+          <p>
+            Learning projects I built and ran locally to try out new tools and
+            ideas.
+          </p>
+        </div>
 
-              <div className="project-content">
-                <div className="project-top">
-                  <span className="project-category">{project.category}</span>
-
-                  <span
-                    className={`project-status ${
-                      project.status === "Production" ? "is-live" : ""
-                    }`}
-                  >
-                    {project.status}
-                  </span>
-                </div>
-
-                <h3>
-                  <span className="project-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {project.title}
-                </h3>
-
-                <p>{project.description}</p>
-
-                <div className="project-stack">
-                  {project.tech.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
-              </div>
-            </article>
+        <div className="projects-grid is-personal">
+          {personalProjects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              number={projects.length + index + 1}
+              compact
+              delay={index}
+            />
           ))}
         </div>
       </div>

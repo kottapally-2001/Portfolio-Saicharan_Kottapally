@@ -96,7 +96,7 @@ function Skills() {
       <div className="container">
         <div className="section-head" data-reveal>
           <span className="eyebrow">
-            <span className="eyebrow-index">03</span>
+            <span className="eyebrow-index">04</span>
             Skills
           </span>
           <h2 className="section-title">

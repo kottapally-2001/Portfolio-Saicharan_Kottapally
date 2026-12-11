@@ -4,8 +4,9 @@ import { prefersReducedMotion } from "../lib/motion";
 /** Counts up to a value like "25+" once it scrolls into view. */
 export function Counter({ value, duration = 1800 }) {
   const ref = useRef(null);
-  const match = String(value).match(/^(\d+)(.*)$/);
-  const target = match ? parseInt(match[1], 10) : 0;
+  const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/);
+  const target = match ? parseFloat(match[1]) : 0;
+  const decimals = match ? (match[1].split(".")[1] || "").length : 0;
   const suffix = match ? match[2] : "";
   const isNumeric = Boolean(match);
 
@@ -26,7 +27,7 @@ export function Counter({ value, duration = 1800 }) {
         const tick = (now) => {
           const p = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - p, 4);
-          setCurrent(Math.round(eased * target));
+          setCurrent(eased * target);
           if (p < 1) raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
@@ -46,7 +47,7 @@ export function Counter({ value, duration = 1800 }) {
   return (
     <span ref={ref} className="counter">
       <span aria-hidden="true">
-        {current}
+        {current.toFixed(decimals)}
         {suffix}
       </span>
       <span className="sr-only">{value}</span>

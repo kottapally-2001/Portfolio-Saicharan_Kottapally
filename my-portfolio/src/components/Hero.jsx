@@ -17,6 +17,7 @@ import {
 } from "react-icons/si";
 import { HiSparkles } from "react-icons/hi";
 import { Counter, WordRotator } from "./Motion";
+import { yearsOfExperience } from "../data/experience";
 import { prefersReducedMotion } from "../lib/motion";
 
 const ROLES = [
@@ -39,7 +40,7 @@ const TECH = [
 ];
 
 const STATS = [
-  { value: "1+", label: "Years Experience" },
+  { value: yearsOfExperience(), label: "Years Experience" },
   { value: "25+", label: "Projects Completed" },
   { value: "10+", label: "Technologies" },
 ];

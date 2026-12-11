@@ -3,9 +3,11 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
+import Education from "./components/Education";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
+import PhotoPopups from "./components/PhotoPopups";
 import { useMotionEffects } from "./lib/motion";
 
 function App() {
@@ -27,10 +29,13 @@ function App() {
         <Hero />
         <About />
         <Experience />
+        <Education />
         <Skills />
         <Projects />
         <Contact />
       </main>
+
+      <PhotoPopups />
     </div>
   );
 }
